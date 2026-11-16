@@ -80,6 +80,9 @@
       <span v-if="stats" class="text-xs text-gray-400 dark:text-gray-500 whitespace-nowrap">
         {{ stats.total_emails }} emails
       </span>
+
+      <!-- Account chip (rendered by auth-widget.js) -->
+      <div id="authHeader" class="authw-header"></div>
     </header>
 
     <!-- Main content: Router View -->

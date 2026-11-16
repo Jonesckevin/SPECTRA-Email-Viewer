@@ -2,7 +2,7 @@ services:
   backend:
     build: ./backend
     ports:
-      - "8000:8000"
+      - "9006:8000"
     volumes:
       - ./data:/app/data
       - ./uploads:/app/uploads
@@ -12,12 +12,38 @@ services:
       - UPLOAD_DIR=/app/uploads
       - WATCH_DIR=/app/watch
       - PROJECTS_DIR=/app/data/projects
+      # ── Accounts (shared auth system: Cross-Canvas / live-translate family) ──
+      # Accounts, registration and guest login are on by default; the first
+      # account registered becomes the administrator.
+      - ALLOW_AUTH=${ALLOW_AUTH:-true}
+      - ALLOW_USER_REGISTRATION=${ALLOW_USER_REGISTRATION:-true}
+      - ALLOW_GUEST_LOGIN=${ALLOW_GUEST_LOGIN:-true}
+      - REQUIRE_AUTH=${REQUIRE_AUTH:-true}
+      - GUEST_TTL_HOURS=${GUEST_TTL_HOURS:-24}
+      # Passkeys are optional per account; REQUIRE_PASSKEY (2FA) is off by default.
+      - ALLOW_PASSKEYS=${ALLOW_PASSKEYS:-true}
+      - REQUIRE_PASSKEY=${REQUIRE_PASSKEY:-false}
+      # Public origin users reach (needed for WebAuthn behind nginx).
+      - PASSKEY_ORIGIN=${PASSKEY_ORIGIN:-}
+      - USERS_DB=/app/data/auth/users.db
+      # Signs the auth JWTs — set a random 32+ character string in production.
+      - SECRET_KEY=${SECRET_KEY:-spectra-dev-secret-key-please-change-me-32}
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:mode=1777
 
   frontend:
     build: ./frontend
     ports:
-      - "3000:80"
+      - "9007:80"
     depends_on:
       - backend
     restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:mode=1777
+      - /var/cache/nginx:mode=1777
+      - /var/run:mode=1777

@@ -9,3 +9,10 @@ imgkit>=1.2.3
 chardet>=5.0.0
 python-dateutil>=2.8.0
 yara-python>=4.3.0
+
+# Accounts (shared auth package)
+PyJWT>=2.8.0
+bcrypt>=4.2.0
+
+# Passkeys (WebAuthn)
+webauthn>=3.0.0

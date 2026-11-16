@@ -27,9 +27,19 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && rm -rf /var/lib/apt/lists/*
 
 COPY app/ ./app/
+COPY auth/ ./auth/
 
-RUN mkdir -p /app/data /app/uploads
+RUN mkdir -p /app/data /app/uploads /app/watch /app/data/auth && \
+    groupadd -r -g 1000 appuser && useradd -r -u 1000 -g appuser appuser && \
+    chown -R appuser:appuser /app
+
+# Create startup script to ensure mount permissions and drop privileges
+RUN printf '#!/bin/sh\nset -e\nchown -R appuser:appuser /app/data /app/uploads /app/watch 2>/dev/null || true\nexec setpriv --reuid=appuser --regid=appuser --init-groups /usr/local/bin/uvicorn app.main:app --host 0.0.0.0 --port 8000\n' > /start.sh && \
+    chmod +x /start.sh
 
 EXPOSE 8000
 
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+HEALTHCHECK --interval=30s --timeout=5s --start-period=15s --retries=3 \
+    CMD python -c "import urllib.request, sys; urllib.request.urlopen('http://localhost:8000/docs').close(); sys.exit(0)" || exit 1
+
+ENTRYPOINT ["/start.sh"]

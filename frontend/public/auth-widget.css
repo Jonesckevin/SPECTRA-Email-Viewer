@@ -1,0 +1,331 @@
+/* Account widget — shared by every app in the family.
+   Self-contained (`.authw-` prefix) so it needs nothing from the host stylesheet
+   beyond the design tokens, and falls back gracefully when they are absent. */
+
+.authw-header {
+    display: none;
+    align-items: center;
+    position: relative;
+}
+
+.authw-header.is-ready { display: flex; }
+
+.authw-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0.3rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2a3140);
+    background: var(--bg-tertiary, #1e2430);
+    color: var(--text-primary, #e7eaf0);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.authw-chip:hover { background: var(--bg-hover, #1c2230); }
+.authw-chip.is-guest { color: var(--text-secondary, #9aa4b5); }
+
+.authw-menu {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    min-width: 170px;
+    padding: 4px;
+    display: none;
+    flex-direction: column;
+    border-radius: 10px;
+    border: 1px solid var(--border-strong, #333c4d);
+    background: var(--bg-card, #171b25);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    z-index: 60;
+}
+
+.authw-menu.is-open { display: flex; }
+
+.authw-menu a,
+.authw-menu button {
+    display: block;
+    width: 100%;
+    text-align: left;
+    padding: 0.45rem 0.6rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary, #9aa4b5);
+    font: inherit;
+    font-size: 0.8rem;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.authw-menu a:hover,
+.authw-menu button:hover {
+    background: var(--bg-hover, #1c2230);
+    color: var(--text-primary, #e7eaf0);
+}
+
+.authw-menu .authw-danger:hover { color: #fca5a5; }
+
+/* ── gate (full-screen, only when REQUIRE_AUTH is on) ───────────────────── */
+
+.authw-gate {
+    position: fixed;
+    inset: 0;
+    z-index: 70;
+    display: grid;
+    place-items: center;
+    padding: 1.5rem;
+    background: var(--bg-primary, #0f1117);
+    transition: opacity 200ms ease;
+}
+
+.authw-gate.is-fading { opacity: 0; }
+
+.authw-gate-card {
+    display: grid;
+    gap: 0.6rem;
+    justify-items: center;
+    text-align: center;
+    max-width: 380px;
+}
+
+.authw-gate-logo {
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent, #8b5cf6), var(--accent-strong, #7c3aed));
+    color: #fff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+.authw-gate-title { font-size: 1.15rem; margin: 0; }
+.authw-gate-sub { color: var(--text-muted, #6b7688); font-size: 0.85rem; margin: 0; }
+
+/* ── modal ──────────────────────────────────────────────────────────────── */
+
+.authw-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 80;
+    display: none;
+    place-items: center;
+    padding: 1rem;
+    background: rgba(6, 8, 12, 0.72);
+}
+
+.authw-overlay.is-open { display: grid; }
+
+.authw-dialog {
+    width: min(420px, 100%);
+    max-height: 88vh;
+    overflow: auto;
+    border-radius: 14px;
+    border: 1px solid var(--border-strong, #333c4d);
+    background: var(--bg-card, #171b25);
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5);
+}
+
+.authw-head {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1rem;
+    border-bottom: 1px solid var(--border, #2a3140);
+    background: var(--bg-secondary, #161a23);
+}
+
+.authw-head h2 { font-size: 0.9rem; margin: 0; flex: 1; }
+
+.authw-close {
+    border: 0;
+    background: transparent;
+    color: var(--text-secondary, #9aa4b5);
+    font-size: 1.1rem;
+    cursor: pointer;
+    padding: 0 0.25rem;
+}
+
+.authw-body {
+    padding: 1rem;
+    display: grid;
+    gap: 0.75rem;
+}
+
+.authw-intro { margin: 0; font-size: 0.82rem; color: var(--text-secondary, #9aa4b5); }
+
+.authw-tabs {
+    display: flex;
+    gap: 2px;
+    padding: 2px;
+    border-radius: 8px;
+    background: var(--bg-primary, #0f1117);
+    border: 1px solid var(--border, #2a3140);
+}
+
+.authw-tab {
+    flex: 1;
+    padding: 0.35rem 0.5rem;
+    border: 0;
+    border-radius: 6px;
+    background: transparent;
+    color: var(--text-secondary, #9aa4b5);
+    font: inherit;
+    font-size: 0.78rem;
+    cursor: pointer;
+}
+
+.authw-tab.is-active {
+    background: var(--accent-soft, rgba(139, 92, 246, 0.14));
+    color: var(--accent-text, #c4b5fd);
+}
+
+.authw-form { display: grid; gap: 0.6rem; }
+
+.authw-field { display: grid; gap: 0.25rem; }
+
+.authw-label {
+    font-size: 0.72rem;
+    color: var(--text-secondary, #9aa4b5);
+    letter-spacing: 0.02em;
+}
+
+.authw-input {
+    width: 100%;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong, #333c4d);
+    background: var(--bg-primary, #0f1117);
+    color: var(--text-primary, #e7eaf0);
+    font: inherit;
+    font-size: 0.85rem;
+}
+
+.authw-input:focus {
+    outline: none;
+    border-color: var(--accent, #8b5cf6);
+    box-shadow: 0 0 0 3px var(--accent-soft, rgba(139, 92, 246, 0.14));
+}
+
+.authw-remember {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.78rem;
+    color: var(--text-secondary, #9aa4b5);
+    cursor: pointer;
+}
+
+.authw-submit {
+    width: 100%;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--accent, #8b5cf6);
+    background: var(--accent, #8b5cf6);
+    color: #fff;
+    font: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+}
+
+.authw-submit:hover:not(:disabled) { background: var(--accent-strong, #7c3aed); }
+.authw-submit:disabled { opacity: 0.6; cursor: progress; }
+
+.authw-guest {
+    display: grid;
+    gap: 0.4rem;
+    padding-top: 0.6rem;
+    border-top: 1px solid var(--border, #2a3140);
+}
+
+.authw-guest-note {
+    margin: 0;
+    font-size: 0.74rem;
+    color: var(--text-muted, #6b7688);
+}
+
+.authw-guest-btn {
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    border: 1px solid var(--border-strong, #333c4d);
+    background: var(--bg-tertiary, #1e2430);
+    color: var(--text-primary, #e7eaf0);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.authw-guest-btn:hover:not(:disabled) { background: var(--bg-hover, #1c2230); }
+.authw-guest-btn:disabled { opacity: 0.6; cursor: progress; }
+
+/* ── passkeys ── */
+.authw-passkey {
+    display: grid;
+    gap: 0.35rem;
+    justify-items: center;
+    padding-top: 0.2rem;
+}
+
+.authw-passkey-or {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted, #6b7688);
+}
+
+.authw-passkey-btn {
+    width: 100%;
+    padding: 0.45rem 0.75rem;
+    border-radius: 8px;
+    border: 1px dashed var(--border-strong, #333c4d);
+    background: transparent;
+    color: var(--text-primary, #e7eaf0);
+    font: inherit;
+    font-size: 0.82rem;
+    cursor: pointer;
+}
+
+.authw-passkey-btn:hover:not(:disabled) {
+    background: var(--bg-hover, #1c2230);
+    border-style: solid;
+}
+
+.authw-passkey-btn:disabled { opacity: 0.6; cursor: progress; }
+
+.authw-note {
+    display: none;
+    margin-left: 0.5rem;
+    padding: 0.28rem 0.55rem;
+    border-radius: 8px;
+    border: 1px solid var(--border, #2a3140);
+    background: var(--bg-tertiary, #1e2430);
+    color: var(--text-secondary, #9aa4b5);
+    font-size: 0.74rem;
+    white-space: nowrap;
+}
+
+.authw-note.is-visible { display: inline-flex; }
+
+.authw-error {
+    display: none;
+    padding: 0.5rem 0.65rem;
+    border-radius: 8px;
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    background: rgba(239, 68, 68, 0.1);
+    color: #fca5a5;
+    font-size: 0.78rem;
+}
+
+.authw-error.is-visible { display: block; }
+
+.authw-hidden { display: none !important; }
+
+@media (max-width: 520px) {
+    .authw-dialog { width: 100%; }
+}

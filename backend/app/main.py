@@ -12,6 +12,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.config import PROJECTS_DIR, DATABASE_PATH
 from app.database import init_db, get_db
 from app.dependencies import get_current_project
+from auth.fastapi_auth import init_auth
 from app.routers import emails, upload, search, stars, export, forensics, statistics
 from app.routers import projects as projects_router
 from app.routers import activity as activity_router
@@ -80,10 +81,35 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+
+@app.middleware("http")
+async def security_headers(request, call_next):
+    response = await call_next(request)
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "DENY"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["Permissions-Policy"] = "geolocation=(), microphone=(), camera=()"
+    # Swagger UI (/docs) loads its assets from jsDelivr, hence the CDN allowance.
+    response.headers["Content-Security-Policy"] = (
+        "default-src 'self'; "
+        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net; "
+        "img-src 'self' data: blob: https://fastapi.tiangolo.com; "
+        "font-src 'self' data:; "
+        "connect-src 'self'; "
+        "frame-ancestors 'none'; "
+        "base-uri 'self'; "
+        "form-action 'self'"
+    )
+    return response
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
-    allow_credentials=True,
+    # Wildcard origins cannot be combined with credentials (the browser would
+    # expose authenticated responses to any site). Set ALLOWED_ORIGINS to a
+    # comma-separated list to enable credentialed cross-origin calls.
+    allow_origins=[o.strip() for o in os.environ.get("ALLOWED_ORIGINS", "").split(",") if o.strip()] or ["*"],
+    allow_credentials=bool(os.environ.get("ALLOWED_ORIGINS", "").strip()),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -99,6 +125,18 @@ app.include_router(search.router)
 app.include_router(stars.router)
 app.include_router(export.router)
 app.include_router(statistics.router)
+
+
+# ── Accounts + guest sessions (shared with the rest of the app family) ──
+# Accounts, self-service registration and one-click guest login are on by
+# default; the first account registered becomes the administrator.
+init_auth(
+    app,
+    app_name="SPECTRA",
+    users_db=os.environ.get("USERS_DB", "/app/data/auth/users.db"),
+    # The shell polls health before a session exists.
+    public_api_paths={"/api/health"},
+)
 
 
 @app.get("/api/health")
