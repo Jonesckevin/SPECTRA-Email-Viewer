@@ -109,7 +109,7 @@
                 {{ item.subject }}
               </div>
               <div class="text-sm text-gray-500 dark:text-gray-400 truncate">
-                {{ item.sender_name ? item.sender_name + ' — ' : '' }}{{ item.sender }}
+                {{ item.sender_name ? item.sender_name + ' – ' : '' }}{{ item.sender }}
               </div>
             </div>
             <div class="flex gap-1 ml-2 shrink-0">

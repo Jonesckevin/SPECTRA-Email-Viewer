@@ -139,12 +139,12 @@ onMounted(async () => {
 })
 
 const dateRangeLabel = computed(() => {
-  if (!data.value?.overview?.date_range) return '—'
+  if (!data.value?.overview?.date_range) return '–'
   const { earliest, latest } = data.value.overview.date_range
-  if (!earliest) return '—'
+  if (!earliest) return '–'
   const e = earliest.split(' ')[0] || earliest.slice(0, 10)
   const l = (latest || earliest).split(' ')[0] || (latest || earliest).slice(0, 10)
-  return `${e} — ${l}`
+  return `${e} – ${l}`
 })
 
 function formatBytes(n) {

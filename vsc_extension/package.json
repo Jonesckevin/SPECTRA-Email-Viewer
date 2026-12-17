@@ -1,0 +1,113 @@
+{
+  "name": "SPECTRA-Email-Viewer",
+  "displayName": "SPECTRA Email Viewer",
+  "description": "Preview pane windows for email forensics file types: EML, MSG, MBOX, PST, OST and OLM.",
+  "version": "0.1.0",
+  "publisher": "JonesCKevin",
+  "license": "MIT",
+  "icon": "media/icon.png",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Jonesckevin/SPECTRA-Email-Viewer/SPECTRA"
+  },
+  "bugs": {
+    "url": "https://github.com/Jonesckevin/SPECTRA-Email-Viewer/issues"
+  },
+  "homepage": "https://github.com/Jonesckevin/SPECTRA-Email-Viewer/SPECTRA",
+  "keywords": [
+    "email",
+    "forensics",
+    "eml",
+    "msg",
+    "mbox",
+    "pst",
+    "ost",
+    "olm"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Visualization",
+    "Email",
+    "Preview"
+  ],
+  "main": "./out/extension.js",
+  "activationEvents": [],
+  "contributes": {
+    "commands": [
+      {
+        "command": "spectraPreview.openFile",
+        "title": "SPECTRA: Open in Preview Pane Window",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "spectraPreview.closeAll",
+        "title": "SPECTRA: Close All Preview Windows"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "command": "spectraPreview.openFile",
+          "when": "resourceExtname =~ /\\.(eml|msg|mbox|pst|ost|olm)$/i",
+          "group": "1_spectra@1"
+        }
+      ],
+      "editor/title/context": [
+        {
+          "command": "spectraPreview.openFile",
+          "when": "resourceExtname =~ /\\.(eml|msg|mbox|pst|ost|olm)$/i",
+          "group": "1_spectra@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "spectraPreview.openFile",
+          "when": "resourceExtname =~ /\\.(eml|msg|mbox|pst|ost|olm)$/i || view == spectraPreview"
+        },
+        {
+          "command": "spectraPreview.closeAll"
+        }
+      ]
+    },
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "spectra",
+          "title": "SPECTRA",
+          "icon": "$(mail)"
+        }
+      ]
+    },
+    "views": {
+      "spectra": [
+        {
+          "id": "spectraPreview.explorerView",
+          "name": "Email Files"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "SPECTRA Email Viewer",
+      "properties": {
+        "spectraPreview.mboxPageSize": {
+          "type": "number",
+          "default": 200,
+          "description": "Number of MBOX messages to render per page in the preview."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "test": "node test/parse.test.js",
+    "bundle": "esbuild extension.js --bundle --platform=node --external:vscode --outfile=out/extension.js --minify",
+    "icon": "node scripts/generate-icon.mjs",
+    "package": "npm run bundle && npx @vscode/vsce package"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.85.0",
+    "esbuild": "^0.28.2",
+    "sharp": "^0.35.6"
+  }
+}

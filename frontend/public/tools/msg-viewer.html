@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MSG Viewer — SPECTRA</title>
+<title>MSG Viewer – SPECTRA</title>
 <style>
   :root { --bg: #f9fafb; --card: #fff; --border: #e5e7eb; --text: #111827; --muted: #6b7280; --accent: #2563eb; --accent-hover: #1d4ed8; --danger: #dc2626; --success: #16a34a; --warn: #d97706; }
   @media (prefers-color-scheme: dark) {
@@ -56,13 +56,13 @@
 
 <div class="container">
   <h1>💼 MSG Viewer</h1>
-  <p class="subtitle">View Outlook .msg files directly in your browser — nothing is uploaded.</p>
+  <p class="subtitle">View Outlook .msg files directly in your browser – nothing is uploaded.</p>
 
   <div class="card" id="step-select">
     <div class="drop-zone" id="dropZone">
       <div class="icon">📂</div>
       <p>Drop a .msg file here, or click to browse</p>
-      <p style="margin-top:0.5rem; font-size:0.75rem; color:var(--muted)">File stays in your browser — nothing is uploaded</p>
+      <p style="margin-top:0.5rem; font-size:0.75rem; color:var(--muted)">File stays in your browser – nothing is uploaded</p>
       <input type="file" class="file-input" id="fileInput" accept=".msg">
     </div>
     <div class="file-info hidden" id="fileInfo"></div>
@@ -87,7 +87,7 @@
 </div>
 
 <footer>
-  SPECTRA — MSG Viewer &nbsp;|&nbsp;
+  SPECTRA – MSG Viewer &nbsp;|&nbsp;
   <a href="/" title="Back to SPECTRA">← Back to SPECTRA</a>
 </footer>
 
@@ -113,7 +113,7 @@ function handleFile(file) {
   const ext = file.name.split('.').pop().toLowerCase();
   if (ext !== 'msg') { alert('Please select a .msg file.'); return; }
 
-  fileInfoEl.innerHTML = `<strong>${esc(file.name)}</strong> — ${(file.size / 1024).toFixed(1)} KB`;
+  fileInfoEl.innerHTML = `<strong>${esc(file.name)}</strong> – ${(file.size / 1024).toFixed(1)} KB`;
   fileInfoEl.classList.remove('hidden');
 
   const reader = new FileReader();
@@ -383,7 +383,7 @@ function parseCFB(data) {
     // but entries are typically ordered: root props first, then attach dirs
     let isAttachProp = false;
     for (const [dirName, att] of Object.entries(attachDirs)) {
-      // The entry follows the attachment directory — very simplified
+      // The entry follows the attachment directory – very simplified
       // We'll assign based on the entry index
     }
 

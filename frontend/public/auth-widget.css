@@ -1,4 +1,4 @@
-/* Account widget — shared by every app in the family.
+/* Account widget – shared by every app in the family.
    Self-contained (`.authw-` prefix) so it needs nothing from the host stylesheet
    beyond the design tokens, and falls back gracefully when they are absent. */
 

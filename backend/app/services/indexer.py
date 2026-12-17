@@ -100,7 +100,7 @@ def import_email_file(
     conn.execute("PRAGMA cache_size = -64000")  # 64MB
     conn.execute("PRAGMA temp_store = MEMORY")
 
-    # Disable FTS triggers during bulk import — we'll rebuild at the end
+    # Disable FTS triggers during bulk import – we'll rebuild at the end
     try:
         conn.execute("DROP TRIGGER IF EXISTS emails_ai")
         conn.commit()

@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PST / OST Repair Tool — SPECTRA</title>
+<title>PST / OST Repair Tool – SPECTRA</title>
 <style>
   :root { --bg: #f9fafb; --card: #fff; --border: #e5e7eb; --text: #111827; --muted: #6b7280; --accent: #2563eb; --accent-hover: #1d4ed8; --danger: #dc2626; --success: #16a34a; --warn: #d97706; }
   @media (prefers-color-scheme: dark) {
@@ -58,7 +58,7 @@
 
 <div class="container">
   <h1>🔧 PST / OST Repair Tool</h1>
-  <p class="subtitle">Scan and repair corrupted PST/OST files entirely in your browser — no data leaves your machine.</p>
+  <p class="subtitle">Scan and repair corrupted PST/OST files entirely in your browser – no data leaves your machine.</p>
 
   <!-- Step 1: File Selection -->
   <div class="card" id="step-select">
@@ -66,7 +66,7 @@
     <div class="drop-zone" id="dropZone">
       <div class="icon">📂</div>
       <p>Drop a .pst or .ost file here, or click to browse</p>
-      <p style="margin-top:0.5rem; font-size:0.75rem; color:var(--muted)">File stays in your browser — nothing is uploaded</p>
+      <p style="margin-top:0.5rem; font-size:0.75rem; color:var(--muted)">File stays in your browser – nothing is uploaded</p>
       <input type="file" class="file-input" id="fileInput" accept=".pst,.ost">
     </div>
     <div class="file-info hidden" id="fileInfo"></div>
@@ -100,13 +100,13 @@
 </div>
 
 <footer>
-  SPECTRA — PST Repair Tool &nbsp;|&nbsp;
+  SPECTRA – PST Repair Tool &nbsp;|&nbsp;
   <a href="/" title="Back to SPECTRA">← Back to SPECTRA</a>
 </footer>
 
 <script>
 // ──────────────────────────────────────────────────────────────────
-// PST / OST Repair Tool — 100% client-side using ArrayBuffer
+// PST / OST Repair Tool – 100% client-side using ArrayBuffer
 // ──────────────────────────────────────────────────────────────────
 //
 // PST format reference (MS-PST / MS-OXPST):
@@ -191,7 +191,7 @@ function handleFile(file) {
   }
   fileName = file.name;
   fileType = ext;
-  fileInfoEl.innerHTML = `<strong>${fileName}</strong> — ${(file.size / (1024*1024)).toFixed(1)} MB (${ext.toUpperCase()})`;
+  fileInfoEl.innerHTML = `<strong>${fileName}</strong> – ${(file.size / (1024*1024)).toFixed(1)} MB (${ext.toUpperCase()})`;
   show(fileInfoEl);
 
   const reader = new FileReader();
@@ -357,7 +357,7 @@ async function doScan() {
           }
         }
       } else if (ptype !== 0) {
-        // Non-zero but unrecognized page type — possibly data block, not a BTree page
+        // Non-zero but unrecognized page type – possibly data block, not a BTree page
         validPages++;
       } else {
         validPages++;
@@ -379,7 +379,7 @@ async function doScan() {
 
   // 4. Check for unexpected truncation (file too small for a valid PST)
   if (fileBuffer.byteLength < header.pageSize * 4) {
-    addLog(scanLogEl, 'File appears truncated — too small for a valid PST', 'error');
+    addLog(scanLogEl, 'File appears truncated – too small for a valid PST', 'error');
     scanIssues.push({ type: 'truncated', offset: 0, msg: 'File appears severely truncated' });
   }
 
@@ -404,17 +404,17 @@ function showScanResults(valid = 0, corrupt = 0, empty = 0) {
   `;
 
   if (fatal > 0) {
-    addLog(scanLogEl, `⛔ ${fatal} fatal issue(s) — file may not be repairable.`, 'error');
+    addLog(scanLogEl, `⛔ ${fatal} fatal issue(s) – file may not be repairable.`, 'error');
   } else if (warnings > 0) {
-    addLog(scanLogEl, `⚠ ${warnings} issue(s) found — repair recommended.`, 'warn');
+    addLog(scanLogEl, `⚠ ${warnings} issue(s) found – repair recommended.`, 'warn');
     show(stepRepair);
     repairInfoEl.innerHTML = `Found <span class="badge badge-warn">${warnings} issue(s)</span> that can be repaired. ` +
       `This will zero out corrupt pages and fix CRC checksums, allowing Outlook to rebuild its internal structures on next open. ` +
-      `<br><br><strong>A repaired copy will be downloaded</strong> — your original file is never modified.`;
+      `<br><br><strong>A repaired copy will be downloaded</strong> – your original file is never modified.`;
   } else {
-    addLog(scanLogEl, '✅ No issues found — file appears healthy!', 'success');
+    addLog(scanLogEl, '✅ No issues found – file appears healthy!', 'success');
     show(stepRepair);
-    repairInfoEl.innerHTML = `<span class="badge badge-success">No issues found</span> — the file looks healthy. You can still download a copy with re-computed checksums if you wish.`;
+    repairInfoEl.innerHTML = `<span class="badge badge-success">No issues found</span> – the file looks healthy. You can still download a copy with re-computed checksums if you wish.`;
   }
 
   addLog(scanLogEl, 'Scan complete.', 'info');
@@ -443,7 +443,7 @@ async function doRepair() {
     const issue = pageIssues[idx];
     const offset = issue.offset;
 
-    // Zero out the entire page — Outlook will skip it and rebuild
+    // Zero out the entire page – Outlook will skip it and rebuild
     for (let i = 0; i < pageSize; i++) bytes[offset + i] = 0;
 
     fixed++;

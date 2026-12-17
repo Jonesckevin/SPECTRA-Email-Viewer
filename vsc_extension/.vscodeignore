@@ -1,0 +1,11 @@
+node_modules/**
+src/**
+test/**
+out/**/*.map
+**/*.map
+.gitignore
+.vscode/**
+*.vsix
+build.ps1
+package-lock.json
+scripts/**

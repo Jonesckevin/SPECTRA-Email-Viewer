@@ -265,7 +265,7 @@ async function resumeActiveJobs() {
         clearJobFromStorage(filename)
       }
     } catch {
-      // Job not found (server restarted) — discard
+      // Job not found (server restarted) – discard
       clearJobFromStorage(filename)
     }
   }
@@ -324,7 +324,7 @@ async function handleFiles(files) {
     entry.status = 'uploading'
     try {
       const result = await uploadFile(entry._file)
-      // If result includes a job_id, it's a background import — poll for progress
+      // If result includes a job_id, it's a background import – poll for progress
       if (result.job_id) {
         entry.status = 'importing'
         entry._jobId = result.job_id
@@ -447,7 +447,7 @@ function pollImportJob(f, jobId) {
     } catch {
       failCount++
       if (failCount >= 3) {
-        // Job is gone (server restarted or job expired) — stop polling
+        // Job is gone (server restarted or job expired) – stop polling
         clearInterval(timer)
         pollTimers.value = pollTimers.value.filter(t => t !== timer)
         clearJobFromStorage(f.name)

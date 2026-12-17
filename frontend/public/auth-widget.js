@@ -1,5 +1,5 @@
 /**
- * Account widget — shared by every app in the family.
+ * Account widget – shared by every app in the family.
  *
  * Talks to the endpoints from the Python `auth` package
  * (`/api/auth/status`, `/auth/login|register|guest|logout|me`), keeps the JWT in
@@ -445,7 +445,7 @@
         children.push(errorBox, signInForm, registerForm);
         if (guestSection) children.push(guestSection);
 
-        var headKids = [el('h2', { text: cfg.app_name + ' — Account' })];
+        var headKids = [el('h2', { text: cfg.app_name + ' – Account' })];
         if (!cfg.require_auth) {
             headKids.push(el('button', {
                 class: 'authw-close',

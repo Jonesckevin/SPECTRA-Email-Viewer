@@ -72,7 +72,7 @@ def _scan_and_import():
         try:
             result = import_email_file(file_path, file_source=entry.name, project_slug=slug)
             logger.info(
-                f"Auto-import complete: {entry.name} — "
+                f"Auto-import complete: {entry.name} – "
                 f"{result['imported']} imported, {result['skipped']} skipped, {result['errors']} errors"
             )
             # Move to processed folder
@@ -97,7 +97,7 @@ def _scan_and_import():
 
 def _watcher_loop():
     """Background polling loop."""
-    logger.info(f"Folder watcher started — monitoring: {WATCH_DIR} (poll every {POLL_INTERVAL}s)")
+    logger.info(f"Folder watcher started – monitoring: {WATCH_DIR} (poll every {POLL_INTERVAL}s)")
     _ensure_dirs()
     while True:
         try:

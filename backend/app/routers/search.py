@@ -32,7 +32,7 @@ def search_emails(
       - Grouping: (A OR B) AND C
     """
     if not q.strip():
-        # No search query — return all emails (optionally starred)
+        # No search query – return all emails (optionally starred)
         from app.routers.emails import list_emails
         return list_emails(page=page, per_page=per_page, starred=starred_only, project_slug=project_slug)
 

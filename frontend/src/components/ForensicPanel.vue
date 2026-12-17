@@ -44,13 +44,13 @@
         <div v-if="activeTab === 'metadata'" class="p-3 space-y-1">
           <div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
             <span class="text-gray-500 dark:text-gray-400 font-medium">Message-ID:</span>
-            <span class="font-mono text-xs break-all">{{ data.metadata.message_id || '—' }}</span>
+            <span class="font-mono text-xs break-all">{{ data.metadata.message_id || '–' }}</span>
             <span class="text-gray-500 dark:text-gray-400 font-medium">Source file:</span>
-            <span class="font-mono text-xs break-all">{{ data.metadata.file_source || '—' }}</span>
+            <span class="font-mono text-xs break-all">{{ data.metadata.file_source || '–' }}</span>
             <span class="text-gray-500 dark:text-gray-400 font-medium">Imported:</span>
-            <span>{{ data.metadata.imported_at || '—' }}</span>
+            <span>{{ data.metadata.imported_at || '–' }}</span>
             <span class="text-gray-500 dark:text-gray-400 font-medium">Content hash:</span>
-            <span class="font-mono text-xs break-all select-all">{{ data.metadata.content_hash || '—' }}</span>
+            <span class="font-mono text-xs break-all select-all">{{ data.metadata.content_hash || '–' }}</span>
           </div>
         </div>
 
@@ -114,15 +114,15 @@
               </div>
               <div class="grid grid-cols-[auto_1fr] gap-x-2 gap-y-0.5 text-xs">
                 <span class="text-gray-500 dark:text-gray-400">From:</span>
-                <span class="font-mono break-all">{{ hop.from_server || '—' }}</span>
+                <span class="font-mono break-all">{{ hop.from_server || '–' }}</span>
                 <span class="text-gray-500 dark:text-gray-400">By:</span>
-                <span class="font-mono break-all">{{ hop.by_server || '—' }}</span>
+                <span class="font-mono break-all">{{ hop.by_server || '–' }}</span>
                 <span v-if="hop.ip" class="text-gray-500 dark:text-gray-400">IP:</span>
                 <span v-if="hop.ip" class="font-mono">{{ hop.ip }}</span>
                 <span v-if="hop.protocol" class="text-gray-500 dark:text-gray-400">Proto:</span>
                 <span v-if="hop.protocol" class="font-mono">{{ hop.protocol }}</span>
                 <span class="text-gray-500 dark:text-gray-400">Time:</span>
-                <span>{{ hop.timestamp || '—' }}</span>
+                <span>{{ hop.timestamp || '–' }}</span>
               </div>
             </div>
           </div>

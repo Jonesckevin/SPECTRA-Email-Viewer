@@ -1,6 +1,6 @@
 const BASE = '/api'
 
-// Active project slug — sent with every request
+// Active project slug – sent with every request
 let _activeProject = null
 
 export function setActiveProject(slug) {

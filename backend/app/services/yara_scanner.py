@@ -20,7 +20,7 @@ try:
     import yara
     _yara_available = True
 except ImportError:
-    logger.warning("yara-python not installed — YARA scanning disabled")
+    logger.warning("yara-python not installed – YARA scanning disabled")
 
 
 def is_available() -> bool:

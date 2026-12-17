@@ -26,7 +26,7 @@ services:
       # Public origin users reach (needed for WebAuthn behind nginx).
       - PASSKEY_ORIGIN=${PASSKEY_ORIGIN:-}
       - USERS_DB=/app/data/auth/users.db
-      # Signs the auth JWTs — set a random 32+ character string in production.
+      # Signs the auth JWTs – set a random 32+ character string in production.
       - SECRET_KEY=${SECRET_KEY:-spectra-dev-secret-key-please-change-me-32}
     restart: unless-stopped
     security_opt:

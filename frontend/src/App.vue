@@ -37,7 +37,7 @@
             ? 'bg-yellow-100 dark:bg-yellow-900/40 border-yellow-400 dark:border-yellow-600 text-yellow-700 dark:text-yellow-300'
             : 'bg-white dark:bg-gray-800 border-gray-300 dark:border-gray-600 text-gray-600 dark:text-gray-300 hover:bg-gray-50 dark:hover:bg-gray-700'
         ]"
-        :title="starredOnly ? 'Showing starred only — click to show all' : 'Show starred only'"
+        :title="starredOnly ? 'Showing starred only – click to show all' : 'Show starred only'"
       >
         {{ starredOnly ? '★ Starred' : '☆ Starred' }}
       </button>
@@ -153,7 +153,7 @@
       <!-- Center: Project name -->
       <div class="text-gray-400 dark:text-gray-500 font-medium">
         <span class="font-semibold">SPECTRA</span>
-        <span class="hidden sm:inline text-gray-300 dark:text-gray-600 mx-1">—</span>
+        <span class="hidden sm:inline text-gray-300 dark:text-gray-600 mx-1">–</span>
         <span class="hidden sm:inline">Suspicious Post & Email Capture Tool for Rapid Analysis</span>
       </div>
 

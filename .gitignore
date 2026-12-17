@@ -10,6 +10,8 @@ watch/*.olm
 watch/*.edb
 watch/processed/
 watch/failed/
+*.gitignore
+.trivyignore
 
 # Node
 frontend/node_modules/

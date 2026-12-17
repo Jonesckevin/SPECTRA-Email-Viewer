@@ -202,7 +202,7 @@ def stop_scan(project_slug: str = Depends(get_current_project)):
         cancel_event.set()
         return {"message": "Stop signal sent", "scan_id": scan_id}
 
-    # No thread found (e.g. after container restart) — force-update DB directly
+    # No thread found (e.g. after container restart) – force-update DB directly
     with get_db(project_slug) as conn:
         conn.execute(
             "UPDATE scan_jobs SET status = 'stopped', completed_at = datetime('now') WHERE id = ?",

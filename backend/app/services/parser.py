@@ -233,7 +233,7 @@ def parse_mbox(file_path: str) -> Generator[ParsedEmail, None, None]:
         count += 1
         yield parsed
 
-    logger.info(f"Mbox streaming complete: {source} — {count} messages yielded")
+    logger.info(f"Mbox streaming complete: {source} – {count} messages yielded")
 
 
 def parse_msg(file_path: str) -> Generator[ParsedEmail, None, None]:
@@ -325,7 +325,7 @@ def parse_pst(file_path: str) -> Generator[ParsedEmail, None, None]:
                 logger.error(f"readpst failed: {result.stderr}")
                 return
         except FileNotFoundError:
-            logger.error("readpst not found — pst-utils not installed")
+            logger.error("readpst not found – pst-utils not installed")
             return
         except subprocess.TimeoutExpired:
             logger.error("readpst timed out processing file")
@@ -440,7 +440,7 @@ def parse_olm(file_path: str) -> Generator[ParsedEmail, None, None]:
         logger.error(f"Invalid OLM file (not a valid ZIP): {file_path}")
         return
 
-    logger.info(f"OLM parsing complete: {source} — {count} messages")
+    logger.info(f"OLM parsing complete: {source} – {count} messages")
 
 
 def parse_edb(file_path: str) -> Generator[ParsedEmail, None, None]:
@@ -464,7 +464,7 @@ def parse_edb(file_path: str) -> Generator[ParsedEmail, None, None]:
                 logger.error(f"esedbexport failed: {result.stderr}")
                 return
         except FileNotFoundError:
-            logger.error("esedbexport not found — libesedb-utils not installed")
+            logger.error("esedbexport not found – libesedb-utils not installed")
             return
         except subprocess.TimeoutExpired:
             logger.error("esedbexport timed out processing file")
@@ -494,7 +494,7 @@ def parse_edb(file_path: str) -> Generator[ParsedEmail, None, None]:
                 except Exception:
                     pass
 
-        logger.info(f"EDB parsing complete: {source} — {count} messages")
+        logger.info(f"EDB parsing complete: {source} – {count} messages")
 
 
 # Format dispatcher

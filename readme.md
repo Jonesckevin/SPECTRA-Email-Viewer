@@ -14,6 +14,35 @@ Open **http://localhost:3000** in your browser.
 
 ![Example Image](./example.png)
 
+## Accounts
+
+The same account system is used by every app in the family (Cross-Canvas-Art-Studio,
+live-translate, MagnifiJSON, OCR-WebApp, SQL-Navigator, whisper-webapp):
+
+- **On by default** — accounts, self-service registration and one-click guest login all
+  work out of the box. The first account registered becomes the administrator.
+- **The API is gated** — `REQUIRE_AUTH=true` answers 401 to unauthenticated requests;
+  guests satisfy the gate, so a visitor clicks *Continue as guest* and starts working.
+  Set `REQUIRE_AUTH=false` for a fully open instance.
+- Accounts are stored in `data/auth/users.db` (`USERS_DB`); set a long random
+  `SECRET_KEY` so tokens cannot be forged.
+- **Passkeys (WebAuthn) are optional** — a signed-in account can add a passkey from the
+  account menu and then sign in with Face ID / Touch ID / a security key.
+  `REQUIRE_PASSKEY` (2FA) is **off by default**; enable it to refuse password-only
+  logins for accounts that have a passkey.
+
+| Variable | Default | Purpose |
+|---|---|---|
+| `ALLOW_AUTH` | `true` | Master switch for the account system |
+| `ALLOW_USER_REGISTRATION` | `true` | Allow self-service account creation |
+| `ALLOW_GUEST_LOGIN` | `true` | Allow one-click guest sessions |
+| `REQUIRE_AUTH` | `true` | Gate the API behind a token |
+| `ALLOW_PASSKEYS` | `true` | Let accounts add WebAuthn passkeys |
+| `REQUIRE_PASSKEY` (alias `REQUIRE_2FA`) | `false` | Refuse password-only logins for accounts with a passkey |
+| `GUEST_TTL_HOURS` | `24` | Guest session lifetime |
+| `SECRET_KEY` | dev value | Signs the auth JWTs — change in production |
+| `USERS_DB` | `/app/data/auth/users.db` | Account store location |
+
 ## Features
 
 - **Multi-format import**: EML, MSG, MBOX, PST, OST, OLM, EDB

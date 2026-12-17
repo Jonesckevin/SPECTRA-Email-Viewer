@@ -96,7 +96,7 @@ def parse_received_chain(raw_headers: str) -> list[dict[str, Any]]:
         if proto_match:
             hop["protocol"] = proto_match.group(1).upper()
 
-        # Extract timestamp — usually after a semicolon
+        # Extract timestamp – usually after a semicolon
         ts_match = re.search(r";\s*(.+)$", value)
         if ts_match:
             ts_str = ts_match.group(1).strip()
@@ -250,7 +250,7 @@ def detect_suspicious_indicators(
         if delay is not None and delay < -60:
             indicators.append({
                 "severity": "high",
-                "message": f"Negative time delay at hop {hop.get('hop_number', '?')} — possible forged Received header",
+                "message": f"Negative time delay at hop {hop.get('hop_number', '?')} – possible forged Received header",
             })
             break
 

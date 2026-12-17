@@ -123,7 +123,7 @@ const sanitizedHtml = computed(() => {
   let html = props.email.body_html || ''
   // Strip script tags for safety (iframe sandbox also blocks them)
   html = html.replace(/<script\b[^<]*(?:(?!<\/script>)<[^<]*)*<\/script>/gi, '')
-  // Add base styles for readability — includes dark mode support
+  // Add base styles for readability – includes dark mode support
   const darkCss = isDark.value ? `
     body { background: #111827 !important; color: #d1d5db !important; }
     a { color: #60a5fa !important; }

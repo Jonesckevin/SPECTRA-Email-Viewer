@@ -43,7 +43,7 @@
               <span v-if="proj.is_active" class="text-[10px] font-bold px-1.5 py-0.5 rounded bg-blue-100 dark:bg-blue-900/40 text-blue-700 dark:text-blue-300">ACTIVE</span>
             </div>
             <div class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">
-              {{ proj.slug }} &middot; {{ proj.email_count ?? '—' }} emails
+              {{ proj.slug }} &middot; {{ proj.email_count ?? '–' }} emails
               <span v-if="proj.created_at"> &middot; created {{ formatDate(proj.created_at) }}</span>
             </div>
           </div>
