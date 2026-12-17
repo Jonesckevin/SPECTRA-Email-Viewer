@@ -14,10 +14,9 @@ Supported types: **EML, MSG, MBOX, PST, OST, OLM**
 | `.pst` / `.ost` | Structural summary: OLE2 entry count, property-stream count, top-level container groups (full MAPI folder parsing is out of scope) |
 | `.olm` | Container detection (SQLite-backed store vs. other) with guidance |
 
-<p align="center">
-  <img src="https://raw.githubusercontent.com/Jonesckevin/SPECTRA-Email-Viewer/main/vsc_extension/media/example0.png" alt="SPECTRA preview pane example" width="49%">
-  <img src="https://raw.githubusercontent.com/Jonesckevin/SPECTRA-Email-Viewer/main/vsc_extension/media/example1.png" alt="SPECTRA preview pane example" width="49%">
-</p>
+![Example](https://github.com/Jonesckevin/SPECTRA-Email-Viewer/blob/main/vsc_extension/example0.png?raw=true)
+
+![Example](https://github.com/Jonesckevin/SPECTRA-Email-Viewer/blob/main/vsc_extension/example1.png?raw=true)
 
 ## How it works
 
